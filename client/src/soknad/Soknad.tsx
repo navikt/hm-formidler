@@ -1,4 +1,4 @@
-import { Alert, BodyShort, Heading, Label } from '@navikt/ds-react'
+import { Alert, BodyShort, Heading } from '@navikt/ds-react'
 import React from 'react'
 import BrukerOppsummering from './BrukerOppsummering'
 import OppfoelgingOgOpplaeringOppsummering from './OppfoelgingOgOpplaeringOppsummering'
@@ -84,7 +84,9 @@ const Soknad = React.forwardRef<HTMLDivElement, SoknadProps>((props, ref) => {
 
           <div className="contentBlock">
             <Avstand marginTop={10} />
-            <Label spacing>{t('oppsummering.infoOmRettOgPlikt.tittel')}</Label>
+            <Heading level="2" size="xsmall">
+              {t('oppsummering.infoOmRettOgPlikt.tittel')}
+            </Heading>
             <BodyShort>{t('oppsummering.infoOmRettOgPlikt')}</BodyShort>
           </div>
         </div>

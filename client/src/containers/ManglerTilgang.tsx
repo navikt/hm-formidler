@@ -15,7 +15,7 @@ const ManglerTilgang: React.FC = () => {
       </header>
       <main style={{ paddingTop: '2rem' }}>
         <div className="customPanel">
-          <GuidePanel poster illustration={<SpotIllustration />} className="warning">
+          <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />} className="warning">
             <Heading size="medium" level="2" className="centeredElement">
               {t('feilside.manglerTilgang')}
             </Heading>

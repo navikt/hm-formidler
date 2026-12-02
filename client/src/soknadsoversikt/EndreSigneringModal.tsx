@@ -71,6 +71,9 @@ export const EndreSigneringModal = (props: EndreSigneringModalProps) => {
         </Heading>
       </Modal.Header>
       <Modal.Body>
+        <output className="aksel-sr-only" aria-live="polite" aria-atomic="true">
+          {isSending ? t('endreSignering.senderSoknad') : error}
+        </output>
         {error && (
           <Avstand marginBottom={4}>
             <Alert variant="error">{error}</Alert>

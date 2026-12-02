@@ -1,5 +1,5 @@
 import React from 'react'
-import { BodyShort, FormSummary } from '@navikt/ds-react'
+import { BodyShort, FormSummary, List } from '@navikt/ds-react'
 import { useTranslation } from 'react-i18next'
 import { type Bruker, Signaturtype } from '../interfaces/Innsenderbehovsmelding'
 import { formaterPersonnavn } from '../interfaces/CommonTypes'
@@ -19,19 +19,23 @@ const FullmaktOgVilkaarOppsummering: React.FC<FullmaktOgVilkaarProps> = (props: 
     <>
       {bruker.signaturtype === Signaturtype.FRITAK_FRA_FULLMAKT && (
         <FormSummary>
-          <FormSummary.Header><FormSummary.Heading level="2">{t('oppsummering.fritakFraFullmakt.tittel')}</FormSummary.Heading></FormSummary.Header>
+          <FormSummary.Header>
+            <FormSummary.Heading level="2">{t('oppsummering.fritakFraFullmakt.tittel')}</FormSummary.Heading>
+          </FormSummary.Header>
           <FormSummary.Answers>
             <FormSummary.Answer>
-              <FormSummary.Label className="screenreaderOnly">{t('oppsummering.label')}</FormSummary.Label>
+              <FormSummary.Label className="screenreaderOnly">
+                {t('oppsummering.fritakFraFullmakt.tittel')}
+              </FormSummary.Label>
               <FormSummary.Value>
-                <ul>
-                  <li>
+                <List as="ul">
+                  <List.Item>
                     <BodyShort>{t('oppsummering.fritakFraFullmakt.tekst')}</BodyShort>
-                  </li>
-                  <li>
+                  </List.Item>
+                  <List.Item>
                     <BodyShort>{t('oppsummering.brukerErInformertOmRettigheter', { navn: brukersNavn })}</BodyShort>
-                  </li>
-                </ul>
+                  </List.Item>
+                </List>
               </FormSummary.Value>
             </FormSummary.Answer>
           </FormSummary.Answers>
@@ -40,24 +44,26 @@ const FullmaktOgVilkaarOppsummering: React.FC<FullmaktOgVilkaarProps> = (props: 
 
       {bruker.signaturtype !== Signaturtype.BRUKER_BEKREFTER && (
         <FormSummary>
-          <FormSummary.Header><FormSummary.Heading level="2">{t("oppsummering.signatur")}</FormSummary.Heading></FormSummary.Header>
+          <FormSummary.Header>
+            <FormSummary.Heading level="2">{t('oppsummering.signatur')}</FormSummary.Heading>
+          </FormSummary.Header>
           <FormSummary.Answers>
             {bruker.signaturtype === Signaturtype.FULLMAKT && (
               <FormSummary.Answer>
-                <FormSummary.Label className="screenreaderOnly">{t("oppsummering.label")}</FormSummary.Label>
+                <FormSummary.Label className="screenreaderOnly">{t('oppsummering.tittel')}</FormSummary.Label>
                 <FormSummary.Value>
-                  <ul>
-                    <li>
+                  <List as="ul">
+                    <List.Item>
                       <BodyShort>
                         {t('oppsummering.signertFullmakt', {
                           navn: brukersNavn,
                         })}
                       </BodyShort>
-                    </li>
-                    <li>
+                    </List.Item>
+                    <List.Item>
                       <BodyShort>{t('oppsummering.arkivertFullmakt')}</BodyShort>
-                    </li>
-                  </ul>
+                    </List.Item>
+                  </List>
                 </FormSummary.Value>
               </FormSummary.Answer>
             )}
@@ -72,11 +78,9 @@ const FullmaktOgVilkaarOppsummering: React.FC<FullmaktOgVilkaarProps> = (props: 
                 <FormSummary.Label>{t('bruker.fullmakt.tittel')}</FormSummary.Label>
                 <FormSummary.Value>{t('oppsummering.ikkeFullmaktFordiTilbehør.tekst')}</FormSummary.Value>
                 <FormSummary.Value>
-                  <ul>
-                    <li>
-                      {t('oppsummering.ikkeFullmaktFordiTilbehør.innbyggerBekrefter')}
-                    </li>
-                  </ul>
+                  <List as="ul">
+                    <List.Item>{t('oppsummering.ikkeFullmaktFordiTilbehør.innbyggerBekrefter')}</List.Item>
+                  </List>
                 </FormSummary.Value>
               </FormSummary.Answer>
             )}

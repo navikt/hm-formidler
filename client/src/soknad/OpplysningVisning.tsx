@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import DOMPurify from 'dompurify'
-import { BodyShort, Detail, FormSummary, HStack } from '@navikt/ds-react'
+import { BodyShort, Detail, FormSummary, HStack, List } from '@navikt/ds-react'
 import {
   type LokalisertTekst,
   OpplysningInnholdstype,
@@ -47,7 +47,10 @@ const renderTextContent = (tekst: Tekst): ReactNode => {
   ) : null
 }
 
-const OpplysningInnholdVisning: React.FC<{ innholdstype: OpplysningInnholdstype; innhold: Tekst[]}> = ({ innholdstype, innhold }) => {
+const OpplysningInnholdVisning: React.FC<{ innholdstype: OpplysningInnholdstype; innhold: Tekst[] }> = ({
+  innholdstype,
+  innhold,
+}) => {
   switch (innholdstype) {
     case OpplysningInnholdstype.TEKST:
       return (
@@ -58,16 +61,14 @@ const OpplysningInnholdVisning: React.FC<{ innholdstype: OpplysningInnholdstype;
       )
     case OpplysningInnholdstype.LISTE:
       return (
-        <ul style={{ margin: 0 }}>
+        <List as="ul" style={{ margin: 0 }}>
           {innhold.map((tekst, index) => (
-            <React.Fragment key={index}>
-              <li>
-                <BodyShort>{renderTextContent(tekst)}</BodyShort>
-              </li>
+            <List.Item key={index}>
+              <BodyShort>{renderTextContent(tekst)}</BodyShort>
               {tekst.begrepsforklaring && <Detail>{lokaliser(tekst.begrepsforklaring)}</Detail>}
-            </React.Fragment>
+            </List.Item>
           ))}
-        </ul>
+        </List>
       )
     case OpplysningInnholdstype.NØKKEL_VERDI:
       return (

@@ -1,13 +1,12 @@
 import { ChevronLeftIcon } from '@navikt/aksel-icons'
 import { Button, type ButtonProps } from '@navikt/ds-react'
 
-const Tilbakeknapp = ({ children, title = 'Forrige', ...rest }: ButtonProps) => {
+const Tilbakeknapp = ({ children, ...rest }: ButtonProps) => {
   return (
     <Button
       variant="tertiary"
       {...rest}
-      aria-label={title}
-      icon={<ChevronLeftIcon title={title} />}
+      icon={<ChevronLeftIcon aria-hidden="true" />}
       iconPosition="left"
     >
       {children}

@@ -38,6 +38,12 @@ const EndreSigneringKvittering: React.FC = () => {
   )
 
   const pdfKlar = statusData?.status !== undefined && statusData.status !== 'FULLMAKT_AVVENTER_PDF'
+  let pdfStatus = 'endreSignering.kvittering.genererPdf'
+  if (pdfKlar) {
+    pdfStatus = 'endreSignering.kvittering.pdfKlar'
+  } else if (pdfTimeout) {
+    pdfStatus = 'endreSignering.kvittering.genererPdfFeil'
+  }
 
   useEffect(() => {
     if (pdfKlar) return
@@ -59,7 +65,7 @@ const EndreSigneringKvittering: React.FC = () => {
     if (!pdfKlar) {
       return (
         <HStack gap="space-8" align="center">
-          <Loader size="small" title={t('endreSignering.kvittering.genererPdf')} />
+          <Loader size="small" title={t('endreSignering.kvittering.genererPdf')} aria-hidden="true" />
           <BodyLong>{t('endreSignering.kvittering.genererPdf')}</BodyLong>
         </HStack>
       )
@@ -91,7 +97,12 @@ const EndreSigneringKvittering: React.FC = () => {
       <Avstand marginTop={6}>
         <BodyLong spacing>{t('endreSignering.kvittering.informasjon.saksbehandlingstid')}</BodyLong>
 
-        <Avstand marginBottom={6}>{pdfVisning()}</Avstand>
+        <Avstand marginBottom={6}>
+          <output className="aksel-sr-only" aria-live="polite" aria-atomic="true">
+            {t(pdfStatus)}
+          </output>
+          {pdfVisning()}
+        </Avstand>
 
         <BodyLong>{t('endreSignering.kvittering.informasjon.statusSøknader')}</BodyLong>
       </Avstand>

@@ -9,7 +9,7 @@ const IngenSoknader: React.FC = () => {
 
   return (
     <div className="customPanel">
-      <GuidePanel poster illustration={<SpotIllustration />}>
+      <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />}>
         <Heading size="medium" className="centeredElement">
           {t('soknadsoversikt.ingenSoknader.finnerIngen')}
         </Heading>

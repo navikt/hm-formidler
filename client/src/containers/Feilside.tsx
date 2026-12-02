@@ -13,7 +13,7 @@ const Feilside: React.FC = () => {
     <>
       <main>
         <div className="customPanel feilside">
-          <GuidePanel poster illustration={<SpotIllustration />}>
+          <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />}>
             <div className="contentBlock">
               <Heading size="large" level="1" className="titleCenter">
                 {t('feilside.ikkeTilgjengelig')}
