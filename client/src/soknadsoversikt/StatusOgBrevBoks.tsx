@@ -64,7 +64,7 @@ export default function StatusOgBrevBoks({
             <Button
               variant="tertiary"
               onClick={handleOpenEndreSigneringModal}
-              icon={<PencilWritingIcon title="a11y-title" />}
+              icon={<PencilWritingIcon />}
               style={{ whiteSpace: 'nowrap' }}
             >
               {t('endreSignering.tittel')}

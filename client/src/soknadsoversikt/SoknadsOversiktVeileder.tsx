@@ -15,7 +15,7 @@ const SoknadsOversiktVeileder: React.FC = () => {
   return (
     <>
       <div className="veilederWrapperPanel">
-        <GuidePanel poster illustration={<SpotIllustration />}>
+        <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />}>
           <BodyShort>
             {t('hoved.veilederpanel.p0')}
             {kanBrukeDigitalBekreftelse && t('hoved.veilederpanel.p1')}

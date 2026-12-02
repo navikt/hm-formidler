@@ -31,7 +31,7 @@ const SoknadVisningFeil = ({ soknadsid }: Props) => {
           >
             {t('soknadsoversikt.soknadVisning.tilbakeTilOversikt')}
           </Tilbakeknapp>
-          <GuidePanel poster illustration={<SpotIllustration />} className="warning">
+          <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />} className="warning">
             <Heading size="medium" className="centeredElement" style={{ marginBottom: '2rem' }}>
               {t('soknadsoversikt.soknadVisningFeil.kanIkkeVise')}
             </Heading>
