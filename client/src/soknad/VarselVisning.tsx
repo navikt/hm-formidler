@@ -12,7 +12,7 @@ const VarselVisning: React.FC<VarselProps> = ({ varsel }: VarselProps) => {
 
   return (
     <FormSummary.Answer>
-      <FormSummary.Label className="screenreaderOnly">{t('oppsummering.alert')}</FormSummary.Label>
+      <FormSummary.Label className="screenreaderOnly">{t('oppsummering.varsel')}</FormSummary.Label>
       <FormSummary.Value>
         <Alert inline variant={varsel.type === Varseltype.INFO ? 'info' : 'warning'}>
           {lokaliser(varsel.tekst)}

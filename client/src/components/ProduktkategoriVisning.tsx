@@ -19,7 +19,7 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
       <FormSummary.Value>
         <FormSummary.Answers>
           <FormSummary.Answer className={sharedStyles.formheaderAnswer}>
-            <FormSummary.Label className="screenreaderOnly">{t('oppsummering.label')}</FormSummary.Label>
+            <FormSummary.Label className="screenreaderOnly">{t('oppsummering.produktkategori')}</FormSummary.Label>
             <FormSummary.Value className={sharedStyles.formheaderValue}>
               <Bleed marginInline="space-4" marginBlock="space-4 space-0">
                 <Box background="info-soft" borderRadius="12 12 0 0" marginBlock="space-0 space-4">
@@ -52,7 +52,7 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
                   <FormSummary.Value>
                     <FormSummary.Answers>
                       <FormSummary.Answer className={sharedStyles.formheaderAnswer}>
-                        <FormSummary.Label className="screenreaderOnly">{t('oppsummering.label')}</FormSummary.Label>
+                        <FormSummary.Label className="screenreaderOnly">{t('oppsummering.hjelpemiddel')}</FormSummary.Label>
                         <FormSummary.Value className={sharedStyles.formheaderValue}>
                           <Bleed marginInline="space-4" marginBlock="space-4 space-0">
                             <Box background="info-soft" borderRadius="12 12 0 0" marginBlock="space-0 space-4">
@@ -92,7 +92,7 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
                   <FormSummary.Value>
                     <FormSummary.Answers>
                       <FormSummary.Answer className={sharedStyles.formheaderAnswer}>
-                        <FormSummary.Label className="screenreaderOnly">{t('oppsummering.label')}</FormSummary.Label>
+                        <FormSummary.Label className="screenreaderOnly">{t('leggTilEllerEndre.tilbehor')}</FormSummary.Label>
                         <FormSummary.Value className={sharedStyles.formheaderValue}>
                           <Bleed marginInline="space-4" marginBlock="space-4 space-0">
                             <Box background="info-soft" borderRadius="12 12 0 0" marginBlock="space-0 space-4">

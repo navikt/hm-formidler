@@ -22,7 +22,7 @@ const FullmaktOgVilkaarOppsummering: React.FC<FullmaktOgVilkaarProps> = (props: 
           <FormSummary.Header><FormSummary.Heading level="2">{t('oppsummering.fritakFraFullmakt.tittel')}</FormSummary.Heading></FormSummary.Header>
           <FormSummary.Answers>
             <FormSummary.Answer>
-              <FormSummary.Label className="screenreaderOnly">{t('oppsummering.label')}</FormSummary.Label>
+              <FormSummary.Label className="screenreaderOnly">{t('oppsummering.fritakFraFullmakt.tittel')}</FormSummary.Label>
               <FormSummary.Value>
                 <ul>
                   <li>
@@ -44,7 +44,7 @@ const FullmaktOgVilkaarOppsummering: React.FC<FullmaktOgVilkaarProps> = (props: 
           <FormSummary.Answers>
             {bruker.signaturtype === Signaturtype.FULLMAKT && (
               <FormSummary.Answer>
-                <FormSummary.Label className="screenreaderOnly">{t("oppsummering.label")}</FormSummary.Label>
+                <FormSummary.Label className="screenreaderOnly">{t('oppsummering.tittel')}</FormSummary.Label>
                 <FormSummary.Value>
                   <ul>
                     <li>
