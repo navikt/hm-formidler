@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormSummary } from '@navikt/ds-react'
+import { FormSummary, List } from '@navikt/ds-react'
 import { useTranslation } from 'react-i18next'
 import { formaterPersonnavn, formaterVeiadresse } from '../interfaces/CommonTypes'
 import { type Hast, Hasteårsak } from '../interfaces/Hast'
@@ -140,11 +140,11 @@ const HastOppsummering = ({ hast }: { hast: Hast }) => {
           {årsaker.length === 1 ? (
             årsaker[0]
           ) : (
-            <ul style={{ padding: 0, margin: 0, marginLeft: '20px' }}>
+            <List as="ul" style={{ padding: 0, margin: 0, marginLeft: '20px' }}>
               {årsaker.map((årsak, i) => (
-                <li key={i}>{årsak}</li>
+                <List.Item key={i}>{årsak}</List.Item>
               ))}
-            </ul>
+            </List>
           )}
         </FormSummary.Value>
       </FormSummary.Answer>

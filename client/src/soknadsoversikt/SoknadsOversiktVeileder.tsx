@@ -1,4 +1,4 @@
-import { BodyShort, GuidePanel, Heading, ReadMore } from '@navikt/ds-react'
+import { BodyShort, GuidePanel, Heading, List, ReadMore } from '@navikt/ds-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SpotIllustration from '../assets/svg/illu_veileder_HMS.svg?react'
@@ -13,143 +13,129 @@ const SoknadsOversiktVeileder: React.FC = () => {
   const { kanSøke, kanBrukeDigitalBekreftelse } = useRoller()
 
   return (
-    <>
-      <div className="veilederWrapperPanel">
-        <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />}>
-          <BodyShort>
-            {t('hoved.veilederpanel.p0')}
-            {kanBrukeDigitalBekreftelse && t('hoved.veilederpanel.p1')}
-            {t('hoved.veilederpanel.p2')}
-          </BodyShort>
-          {kanBrukeDigitalBekreftelse && (
-            <BodyShort style={{ marginTop: '0.5rem' }}>{t('hoved.veilederpanel.p3')}</BodyShort>
-          )}
+    <div className="veilederWrapperPanel">
+      <GuidePanel poster illustration={<SpotIllustration aria-hidden="true" />}>
+        <BodyShort>
+          {t('hoved.veilederpanel.p0')}
+          {kanBrukeDigitalBekreftelse && t('hoved.veilederpanel.p1')}
+          {t('hoved.veilederpanel.p2')}
+        </BodyShort>
+        {kanBrukeDigitalBekreftelse && (
+          <BodyShort style={{ marginTop: '0.5rem' }}>{t('hoved.veilederpanel.p3')}</BodyShort>
+        )}
 
-          <ReadMore
-            style={{ marginTop: '2rem' }}
-            header={isOpen ? t('hoved.veilederpanel.statuser.lukk') : t('hoved.veilederpanel.statuser.apne')}
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <Heading size="medium" level="2">
-              {t('soknadsoversikt.soknadsoversikt.beskrivelseAvStatuser')}
-            </Heading>
+        <ReadMore
+          style={{ marginTop: '2rem' }}
+          header={isOpen ? t('hoved.veilederpanel.statuser.lukk') : t('hoved.veilederpanel.statuser.apne')}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <Heading size="medium" level="2">
+            {t('soknadsoversikt.soknadsoversikt.beskrivelseAvStatuser')}
+          </Heading>
 
-            <ul style={{ listStyleType: 'none', padding: '0' }}>
-              {kanBrukeDigitalBekreftelse && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.venter.tittel')}
-                      beskrivelse={t('statuser.venter.beskrivelse')}
-                    />
-                  </li>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.innsendtAvBruker.tittel')}
-                      beskrivelse={t('statuser.innsendtAvBruker.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-              {kanSøke && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.innsendtAvDeg.tittel')}
-                      beskrivelse={t('statuser.innsendtAvDeg.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-              <li>
+          <List as="ul" style={{ listStyleType: 'none', padding: '0' }}>
+            {kanBrukeDigitalBekreftelse && (
+              <>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.venter.tittel')}
+                    beskrivelse={t('statuser.venter.beskrivelse')}
+                  />
+                </List.Item>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.innsendtAvBruker.tittel')}
+                    beskrivelse={t('statuser.innsendtAvBruker.beskrivelse')}
+                  />
+                </List.Item>
+              </>
+            )}
+            {kanSøke && (
+              <List.Item>
                 <StatusBeskrivelse
-                  tittel={t('statuser.underBehandling.tittel')}
-                  beskrivelse={t('statuser.underBehandling.beskrivelse')}
+                  tittel={t('statuser.innsendtAvDeg.tittel')}
+                  beskrivelse={t('statuser.innsendtAvDeg.beskrivelse')}
                 />
-              </li>
-              {kanSøke && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.innvilget.tittel')}
-                      beskrivelse={t('statuser.innvilget.beskrivelse')}
-                    />
-                  </li>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.delvisInnvilget.tittel')}
-                      beskrivelse={t('statuser.delvisInnvilget.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-              <li>
-                <StatusBeskrivelse
-                  tittel={t('statuser.godkjent.tittel')}
-                  beskrivelse={t('statuser.godkjent.beskrivelse')}
-                />
-              </li>
-              {kanBrukeDigitalBekreftelse && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.slettet.tittel')}
-                      beskrivelse={t('statuser.slettet.beskrivelse')}
-                    />
-                  </li>
+              </List.Item>
+            )}
+            <List.Item>
+              <StatusBeskrivelse
+                tittel={t('statuser.underBehandling.tittel')}
+                beskrivelse={t('statuser.underBehandling.beskrivelse')}
+              />
+            </List.Item>
+            {kanSøke && (
+              <>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.innvilget.tittel')}
+                    beskrivelse={t('statuser.innvilget.beskrivelse')}
+                  />
+                </List.Item>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.delvisInnvilget.tittel')}
+                    beskrivelse={t('statuser.delvisInnvilget.beskrivelse')}
+                  />
+                </List.Item>
+              </>
+            )}
+            <List.Item>
+              <StatusBeskrivelse
+                tittel={t('statuser.godkjent.tittel')}
+                beskrivelse={t('statuser.godkjent.beskrivelse')}
+              />
+            </List.Item>
+            {kanBrukeDigitalBekreftelse && (
+              <>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.slettet.tittel')}
+                    beskrivelse={t('statuser.slettet.beskrivelse')}
+                  />
+                </List.Item>
 
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.slettetFrist.tittel')}
-                      beskrivelse={t('statuser.slettetFrist.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-              <li>
-                <StatusBeskrivelse
-                  tittel={t('statuser.avslatt.tittel')}
-                  beskrivelse={t('statuser.avslatt.beskrivelse')}
-                />
-              </li>
+                <List.Item>
+                  <StatusBeskrivelse
+                    tittel={t('statuser.slettetFrist.tittel')}
+                    beskrivelse={t('statuser.slettetFrist.beskrivelse')}
+                  />
+                </List.Item>
+              </>
+            )}
+            <List.Item>
+              <StatusBeskrivelse
+                tittel={t('statuser.avslatt.tittel')}
+                beskrivelse={t('statuser.avslatt.beskrivelse')}
+              />
+            </List.Item>
 
-              <li>
+            <List.Item>
+              <StatusBeskrivelse tittel={t('statuser.avvist.tittel')} beskrivelse={t('statuser.avvist.beskrivelse')} />
+            </List.Item>
+            {kanSøke && (
+              <List.Item>
                 <StatusBeskrivelse
-                  tittel={t('statuser.avvist.tittel')}
-                  beskrivelse={t('statuser.avvist.beskrivelse')}
+                  tittel={t('statuser.henlagt.tittel')}
+                  beskrivelse={t('statuser.henlagt.beskrivelse')}
                 />
-              </li>
-              {kanSøke && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.henlagt.tittel')}
-                      beskrivelse={t('statuser.henlagt.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-              <li>
+              </List.Item>
+            )}
+            <List.Item>
+              <StatusBeskrivelse tittel={t('statuser.lukket.tittel')} beskrivelse={t('statuser.lukket.beskrivelse')} />
+            </List.Item>
+            {kanSøke && (
+              <List.Item>
                 <StatusBeskrivelse
-                  tittel={t('statuser.lukket.tittel')}
-                  beskrivelse={t('statuser.lukket.beskrivelse')}
+                  tittel={t('statuser.ferdig.tittel')}
+                  beskrivelse={t('statuser.ferdig.beskrivelse')}
                 />
-              </li>
-              {kanSøke && (
-                <>
-                  <li>
-                    <StatusBeskrivelse
-                      tittel={t('statuser.ferdig.tittel')}
-                      beskrivelse={t('statuser.ferdig.beskrivelse')}
-                    />
-                  </li>
-                </>
-              )}
-            </ul>
-          </ReadMore>
-        </GuidePanel>
-      </div>
-    </>
+              </List.Item>
+            )}
+          </List>
+        </ReadMore>
+      </GuidePanel>
+    </div>
   )
 }
 
