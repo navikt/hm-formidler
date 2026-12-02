@@ -1,5 +1,5 @@
 import { type ProduktkategoriKomponent } from '../interfaces/Innsenderbehovsmelding'
-import { Label } from '@navikt/ds-react'
+import { Heading } from '@navikt/ds-react'
 import { useTranslation } from 'react-i18next'
 import OpplysningVisning from '../soknad/OpplysningVisning'
 import VedleggListe from './VedleggListe'
@@ -22,7 +22,9 @@ const ProduktkategoriKomponentVisning = ({ komponent }: Props) => {
       ))}
       {komponent.vedlegg.length > 0 && (
         <Avstand marginTop={2}>
-          <Label>{t('oppsummering.vedlegg.bilderAvDøren', { antall: komponent.vedlegg.length })}</Label>
+          <Heading level="6" size="xsmall">
+            {t('oppsummering.vedlegg.bilderAvDøren', { antall: komponent.vedlegg.length })}
+          </Heading>
           <Avstand marginTop={2}>
             <VedleggListe vedlegg={komponent.vedlegg} />
           </Avstand>

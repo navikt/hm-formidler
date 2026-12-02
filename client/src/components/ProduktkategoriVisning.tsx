@@ -1,5 +1,5 @@
 import { type Produktkategori } from '../interfaces/Innsenderbehovsmelding'
-import { BodyShort, Detail, ExpansionCard, Heading, Label, Box, FormSummary, Bleed, HStack } from '@navikt/ds-react'
+import { BodyShort, Detail, ExpansionCard, Heading, Box, FormSummary, Bleed, HStack } from '@navikt/ds-react'
 import { useTranslation } from 'react-i18next'
 import OpplysningVisning from '../soknad/OpplysningVisning'
 import sharedStyles from './FormHeaderShared.module.css'
@@ -25,7 +25,7 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
                 <Box background="info-soft" borderRadius="12 12 0 0" marginBlock="space-0 space-4">
                   <div style={{ padding: '1rem' }}>
                     <HStack>
-                      <Heading level="4" size="small" className="hjelpemiddelinfo-navn">
+                      <Heading level="3" size="small" className="hjelpemiddelinfo-navn">
                         {produktkategori.navn}
                       </Heading>
 
@@ -58,19 +58,17 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
                             <Box background="info-soft" borderRadius="12 12 0 0" marginBlock="space-0 space-4">
                               <div style={{ padding: '1rem' }}>
                                 <HStack>
-                                  <Heading
-                                    level="4"
-                                    size="small"
-                                    aria-label={`Hms nummer ${hjelpemiddel.hmsArtNr}`}
-                                    className="hjelpemiddelinfo-hmsNr desktop-only"
-                                  >
+                                  <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr desktop-only">
+                                    <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
                                     {hjelpemiddel.hmsArtNr}
-                                  </Heading>
+                                  </BodyShort>
                                   <Heading level="4" size="small" className="hjelpemiddelinfo-navn">
                                     {hjelpemiddel.navn}
                                   </Heading>
-                                  <span className="sr-only mobile-only">HMS nummer</span>
-                                  <Label className="hjelpemiddelinfo-hmsNr mobile-only">{hjelpemiddel.hmsArtNr}</Label>
+                                  <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr mobile-only">
+                                    <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
+                                    {hjelpemiddel.hmsArtNr}
+                                  </BodyShort>
                                   <Avstand marginTop={8} />
                                   <BodyShort className="hjelpemiddelinfo-antall" data-cy="hjelpemiddel-antall">
                                     {t('felles.antallHjelpemidler', { antall: hjelpemiddel.antall })}
@@ -101,19 +99,17 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
                               <div style={{ padding: '1rem' }}>
                                 <Detail uppercase>{t('leggTilEllerEndre.tilbehor')}</Detail>
                                 <HStack>
-                                  <Heading
-                                    level="4"
-                                    size="small"
-                                    aria-label={`Hms nummer ${tilbehør.hmsArtNr}`}
-                                    className="hjelpemiddelinfo-hmsNr desktop-only"
-                                  >
+                                  <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr desktop-only">
+                                    <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
                                     {tilbehør.hmsArtNr}
-                                  </Heading>
+                                  </BodyShort>
                                   <Heading level="4" size="small" className="hjelpemiddelinfo-navn">
                                     {tilbehør.navn}
                                   </Heading>
-                                  <span className="sr-only mobile-only">HMS nummer</span>
-                                  <Label className="hjelpemiddelinfo-hmsNr mobile-only">{tilbehør.hmsArtNr}</Label>
+                                  <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr mobile-only">
+                                    <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
+                                    {tilbehør.hmsArtNr}
+                                  </BodyShort>
                                   <Avstand marginTop={8} />
                                   <BodyShort className="hjelpemiddelinfo-antall" data-cy="hjelpemiddel-antall">
                                     {t('felles.antallHjelpemidler', { antall: tilbehør.antall })}
@@ -138,16 +134,13 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
           {produktkategori.komponenter.length > 0 && (
             <>
               <Avstand marginTop={2} marginBottom={2}>
-                <Label>{t('oppsummering.dørautomatikk.dører.overskrift')}</Label>
+                <Heading level="4" size="xsmall">{t('oppsummering.dørautomatikk.dører.overskrift')}</Heading>
               </Avstand>
               {produktkategori.komponenter.map((komponent, index) => (
-                <Avstand
-                  key={komponent.id}
-                  marginBottom={index === produktkategori.komponenter.length - 1 ? 4 : 2}
-                >
+                <Avstand key={komponent.id} marginBottom={index === produktkategori.komponenter.length - 1 ? 4 : 2}>
                   <ExpansionCard aria-label={komponent.navn} size="small" data-color="info">
                     <ExpansionCard.Header>
-                      <ExpansionCard.Title size="small">{komponent.navn}</ExpansionCard.Title>
+                      <ExpansionCard.Title as="h5" size="small">{komponent.navn}</ExpansionCard.Title>
                     </ExpansionCard.Header>
                     <ExpansionCard.Content>
                       <ProduktkategoriKomponentVisning komponent={komponent} />
@@ -168,7 +161,7 @@ const ProduktkategoriVisning = ({ produktkategori }: Props) => {
         </FormSummary.Answers>
       </FormSummary.Value>
     </FormSummary.Answer>
-  );
+  )
 }
 
 export default ProduktkategoriVisning

@@ -60,12 +60,10 @@ const OpplysningInnholdVisning: React.FC<{ innholdstype: OpplysningInnholdstype;
       return (
         <ul style={{ margin: 0 }}>
           {innhold.map((tekst, index) => (
-            <React.Fragment key={index}>
-              <li>
-                <BodyShort>{renderTextContent(tekst)}</BodyShort>
-              </li>
+            <li key={index}>
+              <BodyShort>{renderTextContent(tekst)}</BodyShort>
               {tekst.begrepsforklaring && <Detail>{lokaliser(tekst.begrepsforklaring)}</Detail>}
-            </React.Fragment>
+            </li>
           ))}
         </ul>
       )

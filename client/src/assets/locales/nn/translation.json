@@ -44,6 +44,7 @@
   "felles.hjelpemidler": "Hjelpemiddel",
   "felles.arbeidssted": "Arbeidsstad",
   "felles.totalt": "Totalt:",
+  "felles.hmsNummer": "HMS-nummer",
   "felles.antallHjelpemidler": "{{antall}} stk.",
   "felles.antallHjelpemidler.total": "{{antall}} stk. inkl. tilbehøyr",
   "felles.hjelpemiddelFormidler": "Hjelpemiddelformidlar",

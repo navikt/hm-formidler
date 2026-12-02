@@ -1,4 +1,4 @@
-import { BodyShort, Heading, Label, Box, FormSummary, Bleed, HStack, BodyLong } from '@navikt/ds-react'
+import { BodyShort, Heading, Box, FormSummary, Bleed, HStack, BodyLong } from '@navikt/ds-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Hjelpemiddel } from '../interfaces/Innsenderbehovsmelding'
@@ -30,22 +30,20 @@ const Hjelpemiddelinfo: React.FC<HjelpemiddelProps> = (props: HjelpemiddelProps)
                   <div style={{ padding: '1rem' }}>
                     <HStack>
                       {/* For store skjermflater */}
-                      <Heading
-                        level="3"
-                        size="small"
-                        aria-label={`Hms nummer ${hm.produkt.hmsArtNr}`}
-                        className="hjelpemiddelinfo-hmsNr desktop-only"
-                      >
+                      <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr desktop-only">
+                        <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
                         {hm.produkt.hmsArtNr}
-                      </Heading>
+                      </BodyShort>
 
                       <Heading level="3" size="small" className="hjelpemiddelinfo-navn">
                         {hm.produkt.artikkelnavn}
                       </Heading>
 
                       {/* For små skjermflater */}
-                      <span className="sr-only mobile-only">HMS nummer</span>
-                      <Label className="hjelpemiddelinfo-hmsNr mobile-only">{hm.produkt.hmsArtNr}</Label>
+                      <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr mobile-only">
+                        <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
+                        {hm.produkt.hmsArtNr}
+                      </BodyShort>
 
                       <Avstand marginTop={8} />
                       <BodyShort className="hjelpemiddelinfo-antall">

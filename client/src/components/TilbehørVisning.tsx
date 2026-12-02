@@ -1,5 +1,5 @@
 import { type Tilbehør } from '../interfaces/Innsenderbehovsmelding'
-import { BodyShort, Detail, Heading, Label, Box, FormSummary, Bleed, HStack } from '@navikt/ds-react'
+import { BodyShort, Detail, Heading, Box, FormSummary, Bleed, HStack } from '@navikt/ds-react'
 import { useTranslation } from 'react-i18next'
 import OpplysningVisning from '../soknad/OpplysningVisning'
 import sharedStyles from './FormHeaderShared.module.css'
@@ -25,22 +25,20 @@ const TilbehørVisning = ({ tilbehør }: Props) => {
                     <Detail uppercase>{t('leggTilEllerEndre.tilbehor')}</Detail>
                     <HStack>
                       {/* For store skjermflater */}
-                      <Heading
-                        level="4"
-                        size="small"
-                        aria-label={`Hms nummer ${tilbehør.hmsArtNr}`}
-                        className="hjelpemiddelinfo-hmsNr desktop-only"
-                      >
+                      <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr desktop-only">
+                        <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
                         {tilbehør.hmsArtNr}
-                      </Heading>
+                      </BodyShort>
 
                       <Heading level="4" size="small" className="hjelpemiddelinfo-navn">
                         {tilbehør.navn}
                       </Heading>
 
                       {/* For små skjermflater */}
-                      <span className="sr-only mobile-only">HMS nummer</span>
-                      <Label className="hjelpemiddelinfo-hmsNr mobile-only">{tilbehør.hmsArtNr}</Label>
+                      <BodyShort weight="semibold" className="hjelpemiddelinfo-hmsNr mobile-only">
+                        <span className="screenreaderOnly">{t('felles.hmsNummer')} </span>
+                        {tilbehør.hmsArtNr}
+                      </BodyShort>
 
                       <Avstand marginTop={8} />
                       <BodyShort className="hjelpemiddelinfo-antall" data-cy="hjelpemiddel-antall">
