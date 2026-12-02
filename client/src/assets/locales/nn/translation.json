@@ -198,6 +198,7 @@
   "endreSignering.bekrefteSignertFullmakt": "Eg stadfestar at personen har signert ei fullmakt på at eg kan melda behov for hjelpemiddel på vegner av personen.",
   "endreSignering.bekrefteSignertFullmakt.error": "Du må stadfesta at fullmakt er signert",
   "endreSignering.sendSoknad": "Send søknad til Nav",
+  "endreSignering.senderSoknad": "Sender søknad til Nav...",
   "endreSignering.avbryt": "Avbryt",
   "endreSignering.kvittering.tittel": "Kvittering",
   "endreSignering.kvittering.mottatt": "Vi har mottatt saka om hjelpemiddel til {{navnBruker}}",
@@ -208,5 +209,6 @@
   "endreSignering.kvittering.gåTilBehovsmelding.knapp": "Gå til behovsmelding",
   "endreSignering.kvittering.genererPdf": "Genererer ny PDF...",
   "endreSignering.kvittering.genererPdfFeil": "Det tok for lang tid å generera PDF. Prøv igjen seinare.",
+  "endreSignering.kvittering.pdfKlar": "PDF-en er klar. Du kan no sjå innsend søknad.",
   "endreSignering.feil.generell": "Noko gjekk gale. Prøv igjen seinare."
 }
